@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Plate | Restaurant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fffaf2;color:#30251e}
+header{background:#572d20;color:white;text-align:center;padding:32px 16px}
+header h1{font-size:36px;margin:0 0 8px}
+main{max-width:900px;margin:30px auto;padding:16px}
+.intro{text-align:center;margin-bottom:30px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.item{background:white;border:1px solid #eee0d1;border-radius:16px;padding:22px;box-shadow:0 5px 15px #4020100d}
+.food{font-size:42px}
+.price{font-weight:bold;color:#a64b24;font-size:20px}
+button{background:#28744a;color:white;border:0;padding:13px 18px;border-radius:9px;font-size:16px;cursor:pointer}
+footer{text-align:center;background:#f2e5d6;padding:22px;margin-top:35px}
+</style>
+</head>
+<body>
+<header>
+<h1>🍽️ The Daily Plate</h1>
+<p>Fresh Food · Great Taste · Happy Moments</p>
+</header>
+<main>
+<div class="intro">
+<h2>Our Popular Menu</h2>
+<p>Delicious favourites for your next meal.</p>
+</div>
+<div class="menu">
+<div class="item">
+<div class="food">🍛</div>
+<h3>Veg Meals</h3>
+<p>Freshly prepared vegetarian meal.</p>
+<p class="price">₹120</p>
+</div>
+<div class="item">
+<div class="food">🍗</div>
+<h3>Chicken Special</h3>
+<p>A tasty chicken dish with spices.</p>
+<p class="price">₹220</p>
+</div>
+<div class="item">
+<div class="food">🥘</div>
+<h3>Paneer Curry</h3>
+<p>Rich and flavourful paneer curry.</p>
+<p class="price">₹180</p>
+</div>
+</div>
+<div style="text-align:center;margin-top:28px">
+<button onclick="document.getElementById('msg').textContent='This is a demo. Add the restaurant WhatsApp number to accept real orders.'">Enquire to Order</button>
+<p id="msg"></p>
+</div>
+</main>
+<footer>Demo website by Vamshi Web Studio</footer>
+</body>
+</html>
