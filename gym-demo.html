@@ -3,62 +3,549 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FitZone Studio | Fitness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="FitZone Studio — premium strength training, personal coaching and fitness programmes.">
+<title>FitZone Studio | Train Beyond Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#101116;color:#f8f8fa}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#191a21}
-.logo{font-size:23px;font-weight:900;color:#b7ff3c}
-header a{color:white;text-decoration:none}
-.hero{padding:65px 7%;background:linear-gradient(120deg,#20232c,#121318)}
-.hero small{color:#b7ff3c;font-weight:bold;letter-spacing:3px}
-h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:18px 0}
-.hero p{color:#c2c4ce;max-width:560px;line-height:1.7}
-button{background:#b7ff3c;color:#101116;border:0;border-radius:8px;padding:14px 20px;font-weight:bold;font-size:16px;cursor:pointer}
-main{max-width:1050px;margin:auto;padding:40px 20px}
-h2{font-size:30px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{padding:24px;border-radius:14px;background:#1c1e26;border:1px solid #333641}
-.card p{color:#c2c4ce}
-.price{font-size:27px;font-weight:bold;color:#b7ff3c}
-footer{text-align:center;padding:25px;color:#aaa;background:#191a21}
-#msg{color:#b7ff3c}
+:root {
+  --bg: #101010;
+  --panel: #191919;
+  --panel2: #202020;
+  --gold: #d7ff36;
+  --white: #f7f7f2;
+  --muted: #a3a39d;
+  --line: #33342e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--bg); color: var(--white); font-family: "DM Sans", sans-serif; line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; object-fit: cover; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+.container { width: min(1180px, 90%); margin: auto; }
+.section { padding: 100px 0; }
+.kicker { color: var(--gold); text-transform: uppercase; font-size: 11px; letter-spacing: 3px; font-weight: 800; }
+.heading { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-size: clamp(42px, 6vw, 70px); line-height: .99; font-weight: 800; letter-spacing: -.5px; }
+.intro { color: var(--muted); font-size: 14px; max-width: 550px; margin-top: 17px; }
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 15px 23px; border: 1px solid var(--gold); background: var(--gold); color: #101010; font-weight: 800; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; transition: .25s; }
+.btn:hover { background: white; border-color: white; transform: translateY(-3px); }
+.btn-outline { display: inline-flex; justify-content: center; align-items: center; padding: 15px 23px; border: 1px solid #777; color: white; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; transition: .25s; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.accent { color: var(--gold); }
+
+/* HEADER */
+.header { height: 78px; background: rgba(16,16,16,.96); border-bottom: 1px solid #292929; position: sticky; top: 0; z-index: 50; }
+.nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.brand { font-family: "Barlow Condensed", sans-serif; font-size: 30px; font-weight: 900; letter-spacing: 1px; line-height: 1; }
+.brand span { color: var(--gold); }
+.brand small { display: block; font-family: "DM Sans", sans-serif; font-size: 8px; letter-spacing: 4px; color: #aaa; font-weight: 600; margin-top: 5px; }
+.nav-links { display: flex; gap: 28px; align-items: center; font-size: 11px; color: #ddd; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+.nav-links a:hover { color: var(--gold); }
+.nav-btn { background: var(--gold); color: #111; padding: 12px 17px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .7px; }
+.menu-toggle { display: none; background: transparent; border: 1px solid #555; color: white; padding: 8px 12px; }
+
+/* HERO */
+.hero { min-height: 680px; display: flex; align-items: center; position: relative; background: linear-gradient(90deg, #101010 0%, rgba(16,16,16,.96) 28%, rgba(16,16,16,.58) 61%, rgba(16,16,16,.12) 100%), url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat; }
+.hero-content { max-width: 700px; padding: 90px 0; }
+.hero-label { display: inline-flex; gap: 10px; align-items: center; border: 1px solid #494b3b; padding: 8px 12px; font-size: 10px; color: #e7e7dc; text-transform: uppercase; letter-spacing: 1.5px; }
+.hero-label span { height: 7px; width: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 14px var(--gold); }
+.hero h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(68px, 10vw, 124px); line-height: .83; letter-spacing: -2px; text-transform: uppercase; font-weight: 900; margin: 30px 0 26px; }
+.hero h1 span { color: var(--gold); }
+.hero p { max-width: 480px; color: #c2c2bb; font-size: 14px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+.hero-note { margin-top: 45px; font-size: 10px; color: #bbb; letter-spacing: 2px; text-transform: uppercase; }
+.hero-note b { color: var(--gold); margin: 0 10px; }
+
+/* STATS */
+.stats { border-top: 1px solid #34342d; border-bottom: 1px solid #34342d; background: #151515; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { padding: 27px 18px; border-right: 1px solid #34342d; text-align: center; }
+.stat:last-child { border: 0; }
+.stat strong { font-family: "Barlow Condensed", sans-serif; font-size: 36px; font-weight: 800; color: var(--gold); line-height: 1.1; }
+.stat span { display: block; font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+/* SERVICES */
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 40px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.service { position: relative; min-height: 340px; overflow: hidden; background: #242424; }
+.service img { height: 340px; transition: transform .5s; filter: brightness(.72); }
+.service:hover img { transform: scale(1.06); filter: brightness(.53); }
+.service-info { position: absolute; inset: auto 0 0; padding: 25px; background: linear-gradient(transparent, rgba(0,0,0,.95)); }
+.service-num { color: var(--gold); font-size: 10px; letter-spacing: 2px; font-weight: 800; }
+.service h3 { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-size: 32px; margin: 7px 0; }
+.service p { color: #d0d0ca; font-size: 12px; max-width: 290px; }
+
+/* ABOUT */
+.about { background: #171817; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
+.about-photos { position: relative; padding: 0 35px 35px 0; }
+.about-main { height: 480px; }
+.about-small { position: absolute; width: 43%; height: 200px; right: 0; bottom: 0; border: 7px solid #171817; }
+.about-copy .heading { margin: 15px 0 22px; }
+.about-copy p { color: var(--muted); font-size: 13px; margin-bottom: 15px; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 25px 0 30px; }
+.check { font-size: 11px; font-weight: 700; }
+.check span { color: var(--gold); margin-right: 8px; }
+
+/* TRAINING */
+.training-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.training-card { display: grid; grid-template-columns: 42% 1fr; background: var(--panel); border: 1px solid #30302c; min-height: 220px; }
+.training-card img { height: 100%; min-height: 220px; }
+.training-content { padding: 25px 20px; align-self: center; }
+.training-content small { color: var(--gold); font-size: 10px; letter-spacing: 1.5px; font-weight: 800; text-transform: uppercase; }
+.training-content h3 { font-family: "Barlow Condensed", sans-serif; font-size: 29px; text-transform: uppercase; margin: 7px 0; line-height: 1.05; }
+.training-content p { color: var(--muted); font-size: 12px; }
+
+/* MEMBERSHIP */
+.membership { background: #171817; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; align-items: stretch; }
+.plan { border: 1px solid #393a33; background: #111; padding: 32px 27px; position: relative; }
+.plan.featured { border: 1px solid var(--gold); background: #20221a; }
+.plan-badge { position: absolute; right: 0; top: 0; background: var(--gold); color: #111; font-size: 9px; font-weight: 900; padding: 7px 11px; letter-spacing: 1px; }
+.plan-name { color: #c9c9c0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
+.plan h3 { font-family: "Barlow Condensed", sans-serif; font-size: 34px; text-transform: uppercase; margin: 10px 0; }
+.price { font-family: "Barlow Condensed", sans-serif; font-size: 48px; font-weight: 800; line-height: 1.1; }
+.price small { font-family: "DM Sans", sans-serif; font-size: 11px; color: #aaa; font-weight: 400; }
+.plan-desc { color: var(--muted); font-size: 12px; margin: 15px 0 23px; min-height: 40px; }
+.plan ul { list-style: none; border-top: 1px solid #393a33; padding-top: 18px; margin-bottom: 25px; }
+.plan li { color: #d4d4cc; font-size: 11px; margin: 11px 0; }
+.plan li::before { content: "✓"; color: var(--gold); font-weight: 900; margin-right: 10px; }
+.plan .btn, .plan .btn-outline { width: 100%; }
+
+/* GALLERY */
+.gallery-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 230px 230px; gap: 12px; margin-top: 40px; }
+.gallery-item { overflow: hidden; position: relative; }
+.gallery-item:first-child { grid-row: span 2; }
+.gallery-item img { height: 100%; transition: transform .45s; filter: brightness(.83); }
+.gallery-item:hover img { transform: scale(1.06); filter: brightness(1); }
+.gallery-label { position: absolute; bottom: 12px; left: 12px; background: #111d; color: white; padding: 7px 10px; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* TESTIMONIALS */
+.testimonials { background: #171817; }
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; }
+.review { background: #20211e; border: 1px solid #34352e; padding: 28px; }
+.stars { color: var(--gold); letter-spacing: 3px; font-size: 13px; }
+.review p { color: #d0d0c9; font-size: 12px; margin: 17px 0 23px; }
+.reviewer { font-size: 11px; font-weight: 800; }
+.reviewer small { display: block; color: #999; font-weight: 400; margin-top: 3px; }
+
+/* CTA */
+.cta { padding: 75px 0; background: var(--gold); color: #111; text-align: center; }
+.cta .kicker { color: #30341c; }
+.cta .heading { margin: 13px 0 20px; }
+.cta p { font-size: 13px; max-width: 520px; margin: 0 auto 26px; color: #353729; }
+.cta .btn { background: #111; color: white; border-color: #111; }
+.cta .btn:hover { background: #333; }
+
+/* CONTACT + FOOTER */
+.contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: start; }
+.contact-copy h2 { margin: 13px 0 20px; }
+.contact-copy p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+.contact-detail { border-top: 1px solid #333; padding: 14px 0; font-size: 12px; }
+.contact-detail span { display: block; color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.form { background: var(--panel); padding: 30px; border: 1px solid #34342e; }
+.form h3 { font-family: "Barlow Condensed", sans-serif; font-size: 31px; text-transform: uppercase; margin-bottom: 20px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field.full { grid-column: 1 / -1; }
+.field label { color: #c8c8c0; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; background: #101010; color: white; border: 1px solid #3a3a34; padding: 13px; outline: none; font-size: 12px; border-radius: 0; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+.field textarea { min-height: 95px; resize: vertical; }
+.form button { width: 100%; margin-top: 17px; }
+.form-status { color: var(--gold); font-size: 12px; margin-top: 12px; }
+.footer { padding: 45px 0 20px; border-top: 1px solid #30302c; background: #0b0b0b; }
+.footer-top { display: flex; justify-content: space-between; align-items: start; gap: 30px; padding-bottom: 30px; }
+.footer-text { max-width: 330px; color: #999; font-size: 12px; margin-top: 12px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 11px; color: #ccc; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid #292929; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #888; font-size: 10px; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-links { gap: 15px; font-size: 10px; }
+  .nav-btn { display: none; }
+  .about-grid { gap: 35px; }
+  .training-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-rows: 190px 190px; }
+}
+@media (max-width: 650px) {
+  .section { padding: 72px 0; }
+  .header { height: 70px; }
+  .menu-toggle { display: block; }
+  .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: #101010; padding: 23px 5%; flex-direction: column; align-items: flex-start; border-bottom: 1px solid #333; }
+  .nav-links.open { display: flex; }
+  .hero { min-height: 620px; background-position: 58% center; }
+  .hero h1 { font-size: clamp(65px, 17vw, 94px); }
+  .hero-content { padding: 75px 0; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid #34342d; }
+  .section-head { align-items: flex-start; flex-direction: column; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service, .service img { height: 310px; min-height: 310px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-main { height: 350px; }
+  .about-small { height: 145px; }
+  .checks { grid-template-columns: 1fr 1fr; }
+  .training-card { grid-template-columns: 38% 1fr; }
+  .training-card img { min-height: 210px; }
+  .training-content { padding: 16px 13px; }
+  .training-content h3 { font-size: 24px; }
+  .plans { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 170px 170px; }
+  .gallery-item:first-child { grid-column: span 2; grid-row: auto; }
+  .review-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  .form { padding: 22px 17px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .footer-top { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
 </style>
 </head>
+
 <body>
-<header>
-<div class="logo">FITZONE STUDIO</div>
-<a href="#plans">Membership</a>
+
+<header class="header">
+  <div class="container nav">
+    <a href="#home" class="brand">FITZONE<span>.</span><small>STRENGTH • FITNESS • RESULTS</small></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Open navigation">☰ MENU</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#programs">Programs</a>
+      <a href="#about">Our Gym</a>
+      <a href="#membership">Membership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-btn" href="#contact">Start Training ↗</a>
+  </div>
 </header>
-<section class="hero">
-<small>YOUR FITNESS JOURNEY STARTS HERE</small>
-<h1>BUILD STRENGTH.<br>BUILD CONFIDENCE.</h1>
-<p>Train with purpose, build healthy habits and work towards your fitness goals with FitZone Studio.</p>
-<button onclick="document.getElementById('msg').textContent='Thanks for your interest! Add your gym contact number to enable real trial bookings.'">Book a Free Trial</button>
-<p id="msg"></p>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-label"><span></span> YOUR NEXT LEVEL STARTS HERE</div>
+      <h1>BUILT<br>BY <span>DISCIPLINE.</span></h1>
+      <p>
+        More than a gym. A place to build strength, sharpen your mindset
+        and become a stronger version of yourself — one session at a time.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#membership">Explore Membership ↗</a>
+        <a class="btn-outline" href="#programs">Discover Programs</a>
+      </div>
+      <div class="hero-note">STRENGTH <b>✳</b> PERFORMANCE <b>✳</b> COMMUNITY</div>
+    </div>
+  </div>
 </section>
-<main id="plans">
-<h2>Choose Your Membership</h2>
-<div class="plans">
-<div class="card">
-<h3>Monthly Plan</h3>
-<div class="price">₹1,500</div>
-<p>Gym access for one month.</p>
-</div>
-<div class="card">
-<h3>Quarterly Plan</h3>
-<div class="price">₹4,000</div>
-<p>Three months of fitness training.</p>
-</div>
-<div class="card">
-<h3>Annual Plan</h3>
-<div class="price">₹12,000</div>
-<p>One year of consistent training.</p>
-</div>
-</div>
-<p style="color:#aaa;font-size:13px">Demo prices for portfolio presentation only.</p>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><strong>01</strong><span>Your journey starts today</span></div>
+    <div class="stat"><strong>100%</strong><span>Commitment to progress</span></div>
+    <div class="stat"><strong>24/7*</strong><span>Built around your goals</span></div>
+    <div class="stat"><strong>ALL</strong><span>Fitness levels welcome</span></div>
+  </div>
+</section>
+
+<section class="section" id="programs">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Train With Purpose</span>
+        <h2 class="heading" style="margin-top:12px">FIND YOUR <span class="accent">STRENGTH.</span></h2>
+        <p class="intro">Purpose-built training for different goals. Choose your focus and start moving forward.</p>
+      </div>
+      <a class="btn-outline" href="#contact">Find Your Program ↗</a>
+    </div>
+
+    <div class="services-grid">
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85" alt="Strength training with free weights" loading="lazy">
+        <div class="service-info">
+          <span class="service-num">01 / BUILD</span>
+          <h3>Strength Training</h3>
+          <p>Build strength with purposeful workouts, free weights and progressive training.</p>
+        </div>
+      </article>
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85" alt="Modern gym training equipment" loading="lazy">
+        <div class="service-info">
+          <span class="service-num">02 / PERFORM</span>
+          <h3>Functional Fitness</h3>
+          <p>Improve movement, endurance and everyday performance with balanced training.</p>
+        </div>
+      </article>
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85" alt="Athlete focused on a fitness workout" loading="lazy">
+        <div class="service-info">
+          <span class="service-num">03 / TRANSFORM</span>
+          <h3>Personal Coaching</h3>
+          <p>Work towards your individual goals with a training approach tailored to you.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-photos">
+      <img class="about-main" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1100&q=85" alt="Spacious modern fitness studio" loading="lazy">
+      <img class="about-small" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=85" alt="Strength athlete training" loading="lazy">
+    </div>
+    <div class="about-copy">
+      <span class="kicker">The FitZone Difference</span>
+      <h2 class="heading">YOUR WORK.<br>YOUR <span class="accent">RESULTS.</span></h2>
+      <p>Great training is about more than lifting heavier. It's about consistency, confidence and having the right environment to keep going.</p>
+      <p>FitZone Studio is a premium gym concept designed for people who want to train with intention, feel supported and make fitness part of everyday life.</p>
+      <div class="checks">
+        <div class="check"><span>✓</span>Modern training space</div>
+        <div class="check"><span>✓</span>Goal-focused programs</div>
+        <div class="check"><span>✓</span>Beginner-friendly approach</div>
+        <div class="check"><span>✓</span>Strength and conditioning</div>
+      </div>
+      <a href="#contact" class="btn">Talk To Our Team ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="kicker">Train Your Way</span>
+    <h2 class="heading" style="margin-top:12px">A PROGRAM FOR <span class="accent">EVERY GOAL.</span></h2>
+    <p class="intro">A balanced approach to fitness, whether you are starting out or ready for a new challenge.</p>
+
+    <div class="training-grid" style="margin-top:38px">
+      <article class="training-card">
+        <img src="https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=700&q=85" alt="Athlete doing a focused strength workout" loading="lazy">
+        <div class="training-content"><small>PROGRAM 01</small><h3>Muscle & Strength</h3><p>Build a consistent routine focused on strength, technique and progressive overload.</p></div>
+      </article>
+      <article class="training-card">
+        <img src="https://images.unsplash.com/photo-1517838277536-f5a1b7c3b7d5?auto=format&fit=crop&w=700&q=85" alt="Fitness athlete training in gym" loading="lazy">
+        <div class="training-content"><small>PROGRAM 02</small><h3>Fitness & Conditioning</h3><p>Work on stamina, mobility and sustainable overall fitness with varied training.</p></div>
+      </article>
+      <article class="training-card">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=85" alt="Personal fitness training session" loading="lazy">
+        <div class="training-content"><small>PROGRAM 03</small><h3>Personal Training</h3><p>Individual guidance, technique feedback and a plan aligned to your goals.</p></div>
+      </article>
+      <article class="training-card">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=85" alt="Fitness and flexibility exercise" loading="lazy">
+        <div class="training-content"><small>PROGRAM 04</small><h3>Mobility & Recovery</h3><p>Support your training with movement, flexibility and sensible recovery habits.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section membership" id="membership">
+  <div class="container">
+    <div style="text-align:center">
+      <span class="kicker">Membership Options</span>
+      <h2 class="heading" style="margin-top:13px">INVEST IN <span class="accent">YOURSELF.</span></h2>
+      <p class="intro" style="margin-left:auto;margin-right:auto">Choose a sample membership plan that suits your schedule and goals.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-name">The Starter</div>
+        <h3>Monthly</h3>
+        <div class="price">₹1,499 <small>/ month</small></div>
+        <p class="plan-desc">A flexible way to begin your fitness journey.</p>
+        <ul>
+          <li>Gym floor access</li>
+          <li>Strength equipment</li>
+          <li>Basic workout orientation</li>
+          <li>Locker access subject to availability</li>
+        </ul>
+        <a class="btn-outline" href="#contact">Choose Monthly ↗</a>
+      </article>
+
+      <article class="plan featured">
+        <span class="plan-badge">POPULAR</span>
+        <div class="plan-name">The Commitment</div>
+        <h3>Quarterly</h3>
+        <div class="price">₹3,999 <small>/ 3 months</small></div>
+        <p class="plan-desc">Build consistency with a longer training commitment.</p>
+        <ul>
+          <li>Gym floor access</li>
+          <li>Strength and conditioning area</li>
+          <li>Progress check-in</li>
+          <li>Workout guidance</li>
+        </ul>
+        <a class="btn" href="#contact">Choose Quarterly ↗</a>
+      </article>
+
+      <article class="plan">
+        <div class="plan-name">The Dedicated</div>
+        <h3>Annual</h3>
+        <div class="price">₹11,999 <small>/ year</small></div>
+        <p class="plan-desc">A long-term commitment to your health and fitness.</p>
+        <ul>
+          <li>Gym floor access</li>
+          <li>Strength and conditioning area</li>
+          <li>Scheduled progress review</li>
+          <li>Priority membership enquiry</li>
+        </ul>
+        <a class="btn-outline" href="#contact">Choose Annual ↗</a>
+      </article>
+    </div>
+    <p style="text-align:center;color:#85857c;font-size:10px;margin-top:22px">Demo pricing only. Membership inclusions, fees and availability should be confirmed by the actual gym.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="kicker">Inside FitZone</span>
+    <h2 class="heading" style="margin-top:12px">THE SPACE. <span class="accent">THE ENERGY.</span></h2>
+    <p class="intro">A glimpse of the training atmosphere and equipment that inspire the FitZone Studio concept.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85" alt="Premium gym floor" loading="lazy"><span class="gallery-label">The Training Floor</span></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=85" alt="Dumbbells and weights" loading="lazy"><span class="gallery-label">Strength Zone</span></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85" alt="Athlete working out" loading="lazy"><span class="gallery-label">Train Hard</span></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=85" alt="Gym equipment and interior" loading="lazy"><span class="gallery-label">Modern Equipment</span></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=85" alt="Strength training workout" loading="lazy"><span class="gallery-label">Stay Consistent</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials">
+  <div class="container">
+    <span class="kicker">The Right Mindset</span>
+    <h2 class="heading" style="margin-top:12px">SMALL STEPS. <span class="accent">BIG CHANGE.</span></h2>
+    <p class="intro">A strong routine starts with showing up. Make progress at your own pace and celebrate the work you put in.</p>
+    <div class="review-grid">
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Consistency matters more than perfection. Set a realistic goal, learn the movements and keep showing up."</p>
+        <div class="reviewer">THE BEGINNER MINDSET<small>Start with the basics</small></div>
+      </article>
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Good technique, enough recovery and gradual progression create a better foundation for long-term training."</p>
+        <div class="reviewer">THE STRENGTH MINDSET<small>Focus on the process</small></div>
+      </article>
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Fitness is personal. Choose activities you enjoy and build habits you can maintain in everyday life."</p>
+        <div class="reviewer">THE LIFESTYLE MINDSET<small>Make it sustainable</small></div>
+      </article>
+    </div>
+    <p style="font-size:10px;color:#777;margin-top:18px">Illustrative fitness messages, not actual member testimonials.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <span class="kicker">Your Next Chapter Starts Now</span>
+    <h2 class="heading">STOP WAITING.<br>START <span style="color:#fff">BUILDING.</span></h2>
+    <p>Your first step doesn't need to be perfect. It just needs to happen. Tell us your goal and explore the right training option for you.</p>
+    <a href="#contact" class="btn">Enquire About Membership ↗</a>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <span class="kicker">Let's Get Started</span>
+      <h2 class="heading">YOUR GOAL.<br>OUR <span class="accent">NEXT STEP.</span></h2>
+      <p>Interested in membership or personal training? Use the demo enquiry form to see how a prospective member could contact the gym.</p>
+      <div class="contact-detail"><span>Location</span>Your gym address goes here, Hyderabad, India</div>
+      <div class="contact-detail"><span>Opening Hours</span>Replace with your gym's actual timings</div>
+      <div class="contact-detail"><span>Phone</span>Replace with your gym's contact number</div>
+    </div>
+
+    <form class="form" id="enquiryForm">
+      <h3>ENQUIRE ABOUT MEMBERSHIP</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="fullName">Your Name</label>
+          <input id="fullName" name="name" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="Enter phone number" required>
+        </div>
+        <div class="field full">
+          <label for="goal">Your Fitness Goal</label>
+          <select id="goal" name="goal" required>
+            <option value="">Choose your goal</option>
+            <option>Build muscle and strength</option>
+            <option>Improve fitness and stamina</option>
+            <option>Personal training</option>
+            <option>General fitness</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="message">Anything Else? (Optional)</label>
+          <textarea id="message" name="message" placeholder="Tell us what you are looking for..."></textarea>
+        </div>
+      </div>
+      <button class="btn" type="submit">Submit Demo Enquiry ↗</button>
+      <p class="form-status" id="formStatus" aria-live="polite"></p>
+      <p style="font-size:10px;color:#85857c;margin-top:12px">Demo only: this form does not send or store your details.</p>
+    </form>
+  </div>
+</section>
+
 </main>
-<footer>Demo website created by Vamshi Web Studio</footer>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#home" class="brand">FITZONE<span>.</span><small>STRENGTH • FITNESS • RESULTS</small></a>
+        <p class="footer-text">Train with purpose. Build lasting habits. Keep moving towards a stronger you.</p>
+      </div>
+      <nav class="footer-links">
+        <a href="#home">Home</a><a href="#programs">Programs</a><a href="#about">Our Gym</a><a href="#membership">Membership</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> FitZone Studio · Demo Website</span>
+      <span>Designed for strength. Built for progress.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("navLinks");
+
+toggle.addEventListener("click", function () {
+  const open = nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", String(open));
+});
+
+nav.querySelectorAll("a").forEach(function (link) {
+  link.addEventListener("click", function () {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("enquiryForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  document.getElementById("formStatus").textContent =
+    "Demo enquiry preview only. No details were sent or saved.";
+});
+</script>
+
 </body>
 </html>
