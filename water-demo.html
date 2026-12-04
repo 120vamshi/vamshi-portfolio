@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ravi Water Plant | Water Can Delivery</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#eefaff;color:#163047}
+header{background:#087eae;color:white;padding:24px 7%;text-align:center}
+main{max-width:850px;margin:35px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:18px;box-shadow:0 5px 20px #0001}
+h1{margin-top:0} .price{font-size:22px;font-weight:bold;color:#087eae}
+button{background:#087eae;color:white;border:0;border-radius:9px;padding:13px 20px;font-size:16px;cursor:pointer}
+footer{text-align:center;padding:25px;color:#526b7c}
+</style>
+</head>
+<body>
+<header>
+<h1>💧 Ravi Water Plant</h1>
+<p>Clean Water · Convenient Delivery</p>
+</header>
+<main>
+<div class="card">
+<h2>20 Litre Water Can</h2>
+<p>Order drinking water for your home, shop or office.</p>
+<p class="price">Normal Water Can: ₹20</p>
+<p class="price">Cool Water Can: ₹50</p>
+<button onclick="orderWater()">Enquire to Order</button>
+<p id="message"></p>
+</div>
+</main>
+<footer>Demo website created by Vamshi Web Studio</footer>
+<script>
+function orderWater(){
+document.getElementById('message').textContent =
+'Thank you for your interest! Please add the plant contact number to enable ordering.';
+}
+</script>
+</body>
+</html>
