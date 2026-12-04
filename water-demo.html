@@ -4,136 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AquaNova | Pure Hydration</title>
+<meta name="theme-color" content="#061c32">
+<title>AquaNova | Water for Everyday Living</title>
+<meta name="description" content="Explore AquaNova's 20-litre water can options for everyday home and office needs.">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy:#061c32;
+  --navy2:#0a2c49;
+  --blue:#087db9;
+  --cyan:#43e0e5;
+  --ice:#eafaff;
+  --white:#ffffff;
+  --muted:#9bb2c5;
+  --line:rgba(255,255,255,.13);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;color:#102d46;background:#f6fbff;line-height:1.6}
-header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;background:white;box-shadow:0 3px 18px #d9e8f2}
-.logo{font-size:24px;font-weight:900;color:#087db5}
-.logo span{color:#16b9ce}
-nav a{margin-left:18px;text-decoration:none;color:#183950;font-weight:bold}
-.hero{padding:75px 7%;display:flex;align-items:center;justify-content:space-between;gap:35px;flex-wrap:wrap;background:linear-gradient(120deg,#dff7ff,#f8fcff)}
-.hero-text{flex:1;min-width:260px}
-.tag{color:#008eb7;font-weight:bold;letter-spacing:2px;font-size:13px}
-h1{font-size:clamp(38px,5vw,64px);line-height:1.08;margin:16px 0}
-.hero p{font-size:18px;color:#526b7e;margin-bottom:25px}
-.btn{display:inline-block;padding:13px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin:5px 5px 5px 0}
-.primary{background:#087db5;color:white}
-.secondary{border:2px solid #087db5;color:#087db5}
-.visual{flex:1;min-width:250px;min-height:300px;border-radius:28px;background:linear-gradient(145deg,#a4ebfa,#e7fbff);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px}
-.bottle{font-size:115px;filter:drop-shadow(0 12px 8px #8ac9d5)}
-.visual h2{color:#075f8d}
-section{padding:65px 7%}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{font-size:clamp(27px,4vw,38px);margin-bottom:7px}
-.heading p,.muted{color:#63798a}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{background:white;border:1px solid #e3eef5;border-radius:18px;padding:27px;box-shadow:0 8px 24px #dcebf3}
-.emoji{font-size:47px}
-.card h3{font-size:22px;margin:10px 0}
-.price{font-size:32px;font-weight:900;color:#087db5;margin:12px 0}
-.price small{font-size:14px;color:#63798a;font-weight:normal}
-.features{background:#eaf8fd}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
-.step{background:white;border-radius:15px;padding:23px}
-.step b{font-size:30px;color:#08a6c5}
-.banner{border-radius:22px;background:#083c5a;color:white;padding:40px;text-align:center}
-.banner p{margin:12px 0 20px;color:#e1f4fc}
-footer{background:#062c43;color:#dceef7;text-align:center;padding:24px;font-size:14px}
-@media(max-width:600px){header{padding:16px 5%}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{margin:0;font-size:14px}.hero{padding:48px 6%}section{padding:48px 6%}.visual{min-height:230px}.bottle{font-size:85px}.banner{padding:28px 18px}}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',Arial,sans-serif;background:#f7fbff;color:var(--navy);line-height:1.65}
+a{color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.container{width:min(1160px,88%);margin:auto}
+.topbar{background:#041424;color:#b5cadb;font-size:12px;padding:9px 0}
+.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:10;background:rgba(6,28,50,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:11px;color:white;font-family:Manrope,sans-serif;font-size:21px;font-weight:800;letter-spacing:-.8px}
+.brand-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#55f0e5,#1689d4);color:#06213b;font-size:23px;box-shadow:0 5px 22px #23c5d54a}
+.brand em{font-style:normal;color:var(--cyan)}
+.navlinks{display:flex;align-items:center;gap:28px}
+.navlinks a{text-decoration:none;color:#d3e1ec;font-size:13px;font-weight:600;transition:.2s}
+.navlinks a:hover{color:var(--cyan)}
+.nav-cta{padding:11px 17px;border-radius:9px;background:var(--cyan);color:#05243b!important}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 38%,#104e75 0,transparent 35%),linear-gradient(125deg,#061c32,#092d4b 65%,#07466b);color:white;padding:88px 0 96px}
+.hero:before{content:"";position:absolute;width:480px;height:480px;border:1px solid #9defff18;border-radius:50%;right:-90px;top:-140px;box-shadow:0 0 0 55px #9defff08,0 0 0 110px #9defff05}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:52px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #73e8f344;background:#45d9e60c;color:#9df6f1;padding:8px 13px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1,h2,h3{font-family:Manrope,Arial,sans-serif}
+h1{font-size:clamp(43px,5.5vw,70px);letter-spacing:-3.5px;line-height:1.08;margin:24px 0 20px;font-weight:800}
+h1 span{color:var(--cyan)}
+.hero-copy{max-width:500px;color:#b8ccdc;font-size:16px;line-height:1.9}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border-radius:10px;padding:14px 20px;font-weight:700;font-size:13px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(120deg,#5af0e4,#5bbef5);color:#06233b;box-shadow:0 9px 28px #24c6db25}
+.btn-outline{border:1px solid #ffffff36;color:white;background:#ffffff08}
+.hero-note{margin-top:24px;color:#92aec2;font-size:12px}
+.hero-note span{color:#d8fafa}
+.art{position:relative;min-height:400px;display:grid;place-items:center}
+.art-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:#2ac8ed20;filter:blur(20px)}
+.orbit{position:absolute;width:345px;height:345px;border:1px solid #9cefff2c;border-radius:50%;transform:rotate(-25deg) scaleY(.42)}
+.orbit.two{width:400px;height:400px;transform:rotate(45deg) scaleY(.42)}
+.bottle{position:relative;width:155px;height:240px;border-radius:30px 30px 25px 25px;background:linear-gradient(100deg,#83eaff30,#e4ffff75 24%,#72d8f84c 49%,#d6ffffa0 75%,#3ab8ed65);border:1px solid #e2ffff9c;box-shadow:inset 10px 0 15px #ffffff30,inset -12px 0 20px #003b643d,0 30px 65px #00152a8c;transform:rotate(-7deg);backdrop-filter:blur(5px)}
+.bottle:before{content:"";position:absolute;left:42px;top:-25px;width:70px;height:28px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#68d9f5,#dcffff,#48b5e8);border:1px solid #e8ffff8c}
+.bottle:after{content:"";position:absolute;left:55px;top:-41px;width:44px;height:17px;border-radius:5px 5px 1px 1px;background:repeating-linear-gradient(90deg,#61c8e8 0 5px,#c9f9ff 5px 8px)}
+.bottle-label{position:absolute;left:0;right:0;top:76px;padding:17px 5px;text-align:center;background:#092e4ce8;border-top:1px solid #86eaff9c;border-bottom:1px solid #86eaff9c}
+.bottle-label strong{display:block;color:white;font-family:Manrope,sans-serif;font-size:19px;letter-spacing:-1px}
+.bottle-label small{display:block;color:#80eee8;font-size:7px;letter-spacing:2px;margin-top:4px}
+.bottle-shine{position:absolute;left:18px;top:22px;width:8px;height:46px;border-radius:10px;background:#ffffff9c;filter:blur(2px)}
+.float-card{position:absolute;background:#0c3551d9;backdrop-filter:blur(12px);border:1px solid #a5e8f52e;border-radius:14px;padding:13px 17px;box-shadow:0 15px 40px #00162950}
+.float-card small{display:block;color:#a6c4d6;font-size:10px;letter-spacing:.8px}
+.float-card strong{display:block;color:white;font-size:19px;margin-top:3px}
+.float-one{left:0;top:80px}
+.float-two{right:-2px;bottom:63px}
+.float-two strong{color:var(--cyan)}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:38px;background:#f7fbff;clip-path:polygon(0 65%,10% 45%,25% 70%,40% 30%,55% 60%,70% 28%,85% 63%,100% 35%,100% 100%,0 100%)}
+.trust-strip{background:white;border-bottom:1px solid #e7eff5}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0;gap:18px}
+.trust-item{display:flex;align-items:center;justify-content:center;gap:12px}
+.trust-icon{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;background:#e7f9ff;color:#087db9;border-radius:12px;font-size:20px}
+.trust-item strong{display:block;font-size:13px}
+.trust-item small{display:block;color:#8295a6;font-size:11px;margin-top:2px}
+section.content{padding:88px 0}
+.section-head{text-align:center;max-width:620px;margin:0 auto 42px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#0789b9}
+.section-head h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.8px;line-height:1.2;margin:12px 0}
+.section-head p{color:#6e8192;font-size:14px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:850px;margin:auto}
+.product{position:relative;overflow:hidden;background:white;border:1px solid #e2edf4;border-radius:22px;padding:28px;box-shadow:0 12px 40px #173b5510;transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-5px);box-shadow:0 20px 45px #173b5518}
+.product-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.product-symbol{width:65px;height:65px;display:grid;place-items:center;border-radius:19px;background:linear-gradient(145deg,#e0faff,#eff8ff);font-size:32px}
+.pill{font-size:10px;font-weight:700;color:#087eae;background:#e6f8ff;border-radius:30px;padding:7px 10px}
+.product h3{font-size:22px;margin-top:22px}
+.product-desc{font-size:13px;color:#75899a;margin-top:5px}
+.price-row{display:flex;align-items:baseline;gap:7px;margin:21px 0}
+.price{font-family:Manrope,sans-serif;font-size:36px;font-weight:800;letter-spacing:-1.8px;color:#087db9}
+.unit{color:#8496a6;font-size:12px}
+.product .btn{width:100%;background:var(--navy);color:white}
+.product.featured{border-color:#9de8ef;background:linear-gradient(155deg,#fff,#f1fcff)}
+.product.featured .btn{background:linear-gradient(110deg,#0b81b7,#075077)}
+.price-note{text-align:center;font-size:11px;color:#8798a6;margin-top:24px}
+.about{background:#eaf7fc}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.about-visual{min-height:340px;border-radius:24px;background:linear-gradient(145deg,#0b3554,#0c6484);padding:30px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-visual:before,.about-visual:after{content:"";position:absolute;border:1px solid #9defff2b;border-radius:50%;width:280px;height:280px}
+.about-visual:after{width:370px;height:370px}
+.big-drop{font-size:115px;position:relative;z-index:1;filter:drop-shadow(0 12px 20px #00192c80)}
+.about-copy .kicker{color:#0785ad}
+.about-copy h2{font-size:clamp(30px,4vw,42px);line-height:1.2;letter-spacing:-1.8px;margin:13px 0 17px}
+.about-copy>p{color:#647e90;font-size:14px}
+.benefit-list{list-style:none;margin-top:25px;display:grid;gap:16px}
+.benefit-list li{display:flex;gap:13px;align-items:flex-start}
+.check{width:27px;height:27px;flex-shrink:0;border-radius:9px;background:#d4f5fa;color:#057ca9;display:grid;place-items:center;font-weight:900}
+.benefit-list strong{display:block;font-size:13px}
+.benefit-list small{display:block;color:#75899a;font-size:12px;margin-top:3px}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.process-card{padding:26px 23px;border:1px solid #e3edf3;background:white;border-radius:18px}
+.step-no{font-family:Manrope,sans-serif;font-size:34px;font-weight:800;color:#b2eaf3}
+.process-card h3{font-size:17px;margin:9px 0 5px}
+.process-card p{font-size:13px;color:#718698}
+.location-box{background:var(--navy);color:white;border-radius:24px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.location-box h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1.5px;line-height:1.2;margin:10px 0}
+.location-box p{font-size:13px;color:#a9c0d0}
+.location-info{max-width:590px}
+.location-box .kicker{color:var(--cyan)}
+.location-box .btn{background:var(--cyan);color:var(--navy);white-space:nowrap}
+footer{background:#041424;color:#a9c0d0;padding:34px 0 20px}
+.footer-main{display:flex;align-items:flex-start;justify-content:space-between;gap:25px;flex-wrap:wrap;padding-bottom:25px}
+.footer-desc{font-size:12px;margin-top:10px;max-width:300px;color:#8099ad}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{text-decoration:none;font-size:12px}
+.footer-bottom{border-top:1px solid #ffffff18;padding-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:#718a9f}
+.demo-note{color:#91aabd;font-size:10px;margin-top:12px}
+@media(max-width:800px){
+ .hero-grid{grid-template-columns:1fr;gap:10px}
+ .hero{padding:65px 0 75px}
+ .art{min-height:330px}
+ .about-grid{grid-template-columns:1fr;gap:30px}
+ .about-visual{min-height:270px}
+ .navlinks{gap:14px}
+ .navlinks a{font-size:12px}
+ .nav-cta{padding:9px 12px}
+}
+@media(max-width:560px){
+ .container{width:90%}
+ .topbar .container{justify-content:center;text-align:center}
+ .nav{padding:14px 0;align-items:flex-start;flex-direction:column;gap:13px}
+ .navlinks{width:100%;justify-content:space-between;gap:8px}
+ .navlinks a{font-size:11px}
+ .nav-cta{padding:7px 9px}
+ h1{letter-spacing:-2.4px}
+ .hero-copy{font-size:14px}
+ .art{min-height:300px}
+ .bottle{transform:scale(.85) rotate(-7deg)}
+ .float-one{left:0;top:45px}
+ .float-two{right:0;bottom:40px}
+ .trust-grid{grid-template-columns:1fr;gap:15px}
+ .trust-item{justify-content:flex-start}
+ section.content{padding:62px 0}
+ .products{grid-template-columns:1fr}
+ .process{grid-template-columns:1fr}
+ .location-box{padding:28px 22px}
+ .footer-links{gap:13px}
+}
 </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="container">
+    <span>YOUR EVERYDAY WATER-CAN PARTNER</span>
+    <span>Home · Office · Everyday Hydration</span>
+  </div>
+</div>
+
 <header>
-  <div class="logo">💧 Aqua<span>Nova</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#products">Our Water</a>
-    <a href="#about">Why Us</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <span class="brand-icon">↗</span>
+      Aqua<em>Nova</em>
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#products">Our Water</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Get in touch ↗</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div class="hero-text">
-    <div class="tag">REFRESH YOUR EVERYDAY</div>
-    <h1>Pure refreshment.<br>Right at your door.</h1>
-    <p>Your everyday water-can partner for home, office and business. Simple choices, clear pricing and easy enquiries.</p>
-    <a class="btn primary" href="#products">Explore Water Cans ↗</a>
-    <a class="btn secondary" href="#contact">Get in Touch</a>
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> A FRESHER EVERYDAY EXPERIENCE</div>
+      <h1>Make every day<br>a little more <span>refreshing.</span></h1>
+      <p class="hero-copy">Thoughtfully simple water-can options for your everyday routine. Discover convenient choices for your home, workplace and business.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#products">Explore our water cans <span>↗</span></a>
+        <a class="btn btn-outline" href="#about">Discover AquaNova</a>
+      </div>
+      <p class="hero-note">Designed around your everyday needs. <span>Simple choices. Clear prices.</span></p>
+    </div>
+    <div class="art" aria-label="Illustration of an AquaNova water can">
+      <div class="art-glow"></div>
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+      <div class="bottle">
+        <div class="bottle-shine"></div>
+        <div class="bottle-label">
+          <strong>AQUA NOVA</strong>
+          <small>EVERYDAY HYDRATION</small>
+        </div>
+      </div>
+      <div class="float-card float-one">
+        <small>OUR WATER CAN</small>
+        <strong>20 Litres</strong>
+      </div>
+      <div class="float-card float-two">
+        <small>OPTIONS START FROM</small>
+        <strong>₹20 / can</strong>
+      </div>
+    </div>
   </div>
-  <div class="visual">
-    <div class="bottle">💧</div>
-    <h2>A Better Way to Hydrate</h2>
-    <p>Everyday hydration, made convenient.</p>
+  <div class="wave"></div>
+</section>
+
+<div class="trust-strip">
+  <div class="container trust-grid">
+    <div class="trust-item">
+      <div class="trust-icon">◈</div>
+      <div><strong>Everyday Convenience</strong><small>Options for daily routines</small></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">₹</div>
+      <div><strong>Clear Listed Prices</strong><small>Know the price before enquiring</small></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">⌂</div>
+      <div><strong>Home & Workplace</strong><small>Explore your water-can options</small></div>
+    </div>
+  </div>
+</div>
+
+<section class="content" id="products">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">OUR COLLECTION</div>
+      <h2>Your daily essentials,<br>made simple.</h2>
+      <p>Choose from our listed 20-litre water-can options and enquire about availability.</p>
+    </div>
+    <div class="products">
+      <article class="product">
+        <div class="product-top">
+          <div class="product-symbol">💧</div>
+          <span class="pill">EVERYDAY OPTION</span>
+        </div>
+        <h3>Normal Water Can</h3>
+        <p class="product-desc">A convenient 20-litre option for everyday water needs.</p>
+        <div class="price-row"><span class="price">₹20</span><span class="unit">per can · 20 litres</span></div>
+        <a class="btn" href="#contact">Enquire about this can <span>↗</span></a>
+      </article>
+      <article class="product featured">
+        <div class="product-top">
+          <div class="product-symbol">❄️</div>
+          <span class="pill">COOL WATER</span>
+        </div>
+        <h3>Cool Water Can</h3>
+        <p class="product-desc">A cool 20-litre water-can option for a refreshing drink.</p>
+        <div class="price-row"><span class="price">₹50</span><span class="unit">per can · 20 litres</span></div>
+        <a class="btn" href="#contact">Enquire about this can <span>↗</span></a>
+      </article>
+    </div>
+    <p class="price-note">Displayed prices are sample listing prices. Confirm current pricing, availability and delivery charges directly with the supplier.</p>
   </div>
 </section>
 
-<section id="products">
-  <div class="heading">
-    <h2>Find Your Refreshment</h2>
-    <p>Choose the water-can option that suits your day.</p>
-  </div>
-  <div class="cards">
-    <article class="card">
-      <div class="emoji">💧</div>
-      <h3>Normal Water Can</h3>
-      <p class="muted">20-litre can for everyday home and office needs.</p>
-      <div class="price">₹20 <small>/ can</small></div>
-      <a class="btn primary" href="#contact">Enquire Now</a>
-    </article>
-    <article class="card">
-      <div class="emoji">🧊</div>
-      <h3>Cool Water Can</h3>
-      <p class="muted">20-litre cool water option for a refreshing drink.</p>
-      <div class="price">₹50 <small>/ can</small></div>
-      <a class="btn primary" href="#contact">Enquire Now</a>
-    </article>
-  </div>
-  <p class="muted" style="text-align:center;margin-top:22px;font-size:13px">Demo pricing shown for presentation. Confirm availability and delivery details with the supplier.</p>
-</section>
-
-<section class="features" id="about">
-  <div class="heading">
-    <h2>Hydration Made Simple</h2>
-    <p>A clean, convenient experience from selection to enquiry.</p>
-  </div>
-  <div class="cards">
-    <article class="card"><div class="emoji">🏡</div><h3>For Home & Office</h3><p class="muted">Explore options for daily household, workplace and business needs.</p></article>
-    <article class="card"><div class="emoji">💳</div><h3>Clear Pricing</h3><p class="muted">See the listed price before you enquire about your requirements.</p></article>
-    <article class="card"><div class="emoji">📞</div><h3>Easy Enquiry</h3><p class="muted">Get in touch to discuss availability and delivery arrangements.</p></article>
+<section class="content about" id="about">
+  <div class="container about-grid">
+    <div class="about-visual">
+      <div class="big-drop">💧</div>
+    </div>
+    <div class="about-copy">
+      <div class="kicker">THE AQUANOVA APPROACH</div>
+      <h2>Less hassle.<br>More everyday ease.</h2>
+      <p>Finding the right water-can option should feel straightforward. AquaNova brings the key information together in one simple place, so you can choose what suits your needs.</p>
+      <ul class="benefit-list">
+        <li><span class="check">✓</span><div><strong>Easy-to-understand options</strong><small>Compare normal and cool water-can prices at a glance.</small></div></li>
+        <li><span class="check">✓</span><div><strong>Clear information</strong><small>Check the listed can size and price before making an enquiry.</small></div></li>
+        <li><span class="check">✓</span><div><strong>Direct enquiries</strong><small>Discuss availability and delivery arrangements with the supplier.</small></div></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="heading">
-    <h2>How It Works</h2>
-    <p>Three simple steps to get started.</p>
-  </div>
-  <div class="steps">
-    <div class="step"><b>01</b><h3>Choose</h3><p class="muted">Select the water-can option you need.</p></div>
-    <div class="step"><b>02</b><h3>Enquire</h3><p class="muted">Contact us about price and availability.</p></div>
-    <div class="step"><b>03</b><h3>Confirm</h3><p class="muted">Confirm delivery details directly with the supplier.</p></div>
+<section class="content">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">A SIMPLE PROCESS</div>
+      <h2>Three steps to get started.</h2>
+      <p>Explore your options, ask your questions and confirm the details directly.</p>
+    </div>
+    <div class="process">
+      <article class="process-card">
+        <div class="step-no">01</div>
+        <h3>Choose your can</h3>
+        <p>Browse the normal and cool water options to find the one you need.</p>
+      </article>
+      <article class="process-card">
+        <div class="step-no">02</div>
+        <h3>Make an enquiry</h3>
+        <p>Use the location information to contact or visit the supplier.</p>
+      </article>
+      <article class="process-card">
+        <div class="step-no">03</div>
+        <h3>Confirm the details</h3>
+        <p>Check availability, final price and delivery arrangements before ordering.</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="banner">
-    <h2>Let's Get You Refreshed</h2>
-    <p>Have a question about our water cans? Find our location and get in touch.</p>
-    <p>📍 Near Kila Warangal Petrol Pump, beside Pochama Temple</p>
-    <a class="btn secondary" style="color:white;border-color:white" href="https://www.google.com/maps/search/?api=1&query=Kila+Warangal+Petrol+Pump">Find Us on Maps ↗</a>
-    <p style="font-size:12px">Demo website — online ordering and payments are not enabled.</p>
+<section class="content" id="contact">
+  <div class="container">
+    <div class="location-box">
+      <div class="location-info">
+        <div class="kicker">FIND OUR LOCATION</div>
+        <h2>Let's make your next enquiry easy.</h2>
+        <p>Near Kila Warangal Petrol Pump, beside Pochama Temple.</p>
+        <p style="margin-top:10px">For current availability and delivery details, please contact the supplier directly.</p>
+      </div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kila+Warangal+Petrol+Pump+Warangal" target="_blank" rel="noopener">View location on Maps ↗</a>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <strong>AquaNova Water Co.</strong><br>
-  Refreshing everyday possibilities.<br>
-  Website concept by Vamshi Web Studio · 2026
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="#home"><span class="brand-icon">↗</span>Aqua<em>Nova</em></a>
+        <p class="footer-desc">A modern website concept for everyday water-can needs, designed with clarity and convenience in mind.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#products">Our Water</a>
+        <a href="#about">About</a>
+        <a href="#contact">Location</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AquaNova Water Co. · Demo brand concept</span>
+      <span>Website crafted by Vamshi Web Studio</span>
+    </div>
+    <p class="demo-note">Demonstration website only. Online ordering, order tracking and payments are not enabled.</p>
+  </div>
 </footer>
 </body>
 </html>
