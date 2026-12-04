@@ -3,39 +3,137 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ravi Water Plant | Water Can Delivery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaNova | Pure Hydration</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#eefaff;color:#163047}
-header{background:#087eae;color:white;padding:24px 7%;text-align:center}
-main{max-width:850px;margin:35px auto;padding:20px}
-.card{background:white;padding:28px;border-radius:18px;box-shadow:0 5px 20px #0001}
-h1{margin-top:0} .price{font-size:22px;font-weight:bold;color:#087eae}
-button{background:#087eae;color:white;border:0;border-radius:9px;padding:13px 20px;font-size:16px;cursor:pointer}
-footer{text-align:center;padding:25px;color:#526b7c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:#102d46;background:#f6fbff;line-height:1.6}
+header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;background:white;box-shadow:0 3px 18px #d9e8f2}
+.logo{font-size:24px;font-weight:900;color:#087db5}
+.logo span{color:#16b9ce}
+nav a{margin-left:18px;text-decoration:none;color:#183950;font-weight:bold}
+.hero{padding:75px 7%;display:flex;align-items:center;justify-content:space-between;gap:35px;flex-wrap:wrap;background:linear-gradient(120deg,#dff7ff,#f8fcff)}
+.hero-text{flex:1;min-width:260px}
+.tag{color:#008eb7;font-weight:bold;letter-spacing:2px;font-size:13px}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.08;margin:16px 0}
+.hero p{font-size:18px;color:#526b7e;margin-bottom:25px}
+.btn{display:inline-block;padding:13px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin:5px 5px 5px 0}
+.primary{background:#087db5;color:white}
+.secondary{border:2px solid #087db5;color:#087db5}
+.visual{flex:1;min-width:250px;min-height:300px;border-radius:28px;background:linear-gradient(145deg,#a4ebfa,#e7fbff);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px}
+.bottle{font-size:115px;filter:drop-shadow(0 12px 8px #8ac9d5)}
+.visual h2{color:#075f8d}
+section{padding:65px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:clamp(27px,4vw,38px);margin-bottom:7px}
+.heading p,.muted{color:#63798a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:white;border:1px solid #e3eef5;border-radius:18px;padding:27px;box-shadow:0 8px 24px #dcebf3}
+.emoji{font-size:47px}
+.card h3{font-size:22px;margin:10px 0}
+.price{font-size:32px;font-weight:900;color:#087db5;margin:12px 0}
+.price small{font-size:14px;color:#63798a;font-weight:normal}
+.features{background:#eaf8fd}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.step{background:white;border-radius:15px;padding:23px}
+.step b{font-size:30px;color:#08a6c5}
+.banner{border-radius:22px;background:#083c5a;color:white;padding:40px;text-align:center}
+.banner p{margin:12px 0 20px;color:#e1f4fc}
+footer{background:#062c43;color:#dceef7;text-align:center;padding:24px;font-size:14px}
+@media(max-width:600px){header{padding:16px 5%}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{margin:0;font-size:14px}.hero{padding:48px 6%}section{padding:48px 6%}.visual{min-height:230px}.bottle{font-size:85px}.banner{padding:28px 18px}}
 </style>
 </head>
 <body>
 <header>
-<h1>💧 Ravi Water Plant</h1>
-<p>Clean Water · Convenient Delivery</p>
+  <div class="logo">💧 Aqua<span>Nova</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Our Water</a>
+    <a href="#about">Why Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
+
 <main>
-<div class="card">
-<h2>20 Litre Water Can</h2>
-<p>Order drinking water for your home, shop or office.</p>
-<p class="price">Normal Water Can: ₹20</p>
-<p class="price">Cool Water Can: ₹50</p>
-<button onclick="orderWater()">Enquire to Order</button>
-<p id="message"></p>
-</div>
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="tag">REFRESH YOUR EVERYDAY</div>
+    <h1>Pure refreshment.<br>Right at your door.</h1>
+    <p>Your everyday water-can partner for home, office and business. Simple choices, clear pricing and easy enquiries.</p>
+    <a class="btn primary" href="#products">Explore Water Cans ↗</a>
+    <a class="btn secondary" href="#contact">Get in Touch</a>
+  </div>
+  <div class="visual">
+    <div class="bottle">💧</div>
+    <h2>A Better Way to Hydrate</h2>
+    <p>Everyday hydration, made convenient.</p>
+  </div>
+</section>
+
+<section id="products">
+  <div class="heading">
+    <h2>Find Your Refreshment</h2>
+    <p>Choose the water-can option that suits your day.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="emoji">💧</div>
+      <h3>Normal Water Can</h3>
+      <p class="muted">20-litre can for everyday home and office needs.</p>
+      <div class="price">₹20 <small>/ can</small></div>
+      <a class="btn primary" href="#contact">Enquire Now</a>
+    </article>
+    <article class="card">
+      <div class="emoji">🧊</div>
+      <h3>Cool Water Can</h3>
+      <p class="muted">20-litre cool water option for a refreshing drink.</p>
+      <div class="price">₹50 <small>/ can</small></div>
+      <a class="btn primary" href="#contact">Enquire Now</a>
+    </article>
+  </div>
+  <p class="muted" style="text-align:center;margin-top:22px;font-size:13px">Demo pricing shown for presentation. Confirm availability and delivery details with the supplier.</p>
+</section>
+
+<section class="features" id="about">
+  <div class="heading">
+    <h2>Hydration Made Simple</h2>
+    <p>A clean, convenient experience from selection to enquiry.</p>
+  </div>
+  <div class="cards">
+    <article class="card"><div class="emoji">🏡</div><h3>For Home & Office</h3><p class="muted">Explore options for daily household, workplace and business needs.</p></article>
+    <article class="card"><div class="emoji">💳</div><h3>Clear Pricing</h3><p class="muted">See the listed price before you enquire about your requirements.</p></article>
+    <article class="card"><div class="emoji">📞</div><h3>Easy Enquiry</h3><p class="muted">Get in touch to discuss availability and delivery arrangements.</p></article>
+  </div>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>How It Works</h2>
+    <p>Three simple steps to get started.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Choose</h3><p class="muted">Select the water-can option you need.</p></div>
+    <div class="step"><b>02</b><h3>Enquire</h3><p class="muted">Contact us about price and availability.</p></div>
+    <div class="step"><b>03</b><h3>Confirm</h3><p class="muted">Confirm delivery details directly with the supplier.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="banner">
+    <h2>Let's Get You Refreshed</h2>
+    <p>Have a question about our water cans? Find our location and get in touch.</p>
+    <p>📍 Near Kila Warangal Petrol Pump, beside Pochama Temple</p>
+    <a class="btn secondary" style="color:white;border-color:white" href="https://www.google.com/maps/search/?api=1&query=Kila+Warangal+Petrol+Pump">Find Us on Maps ↗</a>
+    <p style="font-size:12px">Demo website — online ordering and payments are not enabled.</p>
+  </div>
+</section>
 </main>
-<footer>Demo website created by Vamshi Web Studio</footer>
-<script>
-function orderWater(){
-document.getElementById('message').textContent =
-'Thank you for your interest! Please add the plant contact number to enable ordering.';
-}
-</script>
+
+<footer>
+  <strong>AquaNova Water Co.</strong><br>
+  Refreshing everyday possibilities.<br>
+  Website concept by Vamshi Web Studio · 2026
+</footer>
 </body>
 </html>
